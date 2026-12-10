@@ -1,0 +1,462 @@
+{
+  "session_id": "26885916-f9b2-4319-b585-4cc804db711f",
+  "user_id": "demo_user",
+  "conversation_history": [
+    {
+      "user_input": "What is 15% of the CON-001 contract value?",
+      "messages": [
+        {
+          "content": "What is 15% of the CON-001 contract value?",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "human",
+          "name": null,
+          "id": "lc_8a054fd1-7cb5-401b-8058-13effe0819d3"
+        },
+        {
+          "content": "",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 17,
+              "prompt_tokens": 986,
+              "total_tokens": 1003,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "gpt-4o-2024-08-06",
+            "system_fingerprint": "fp_4c910a9acf",
+            "id": "chatcmpl-EtViFm7xy4RxoE3T6eksbMbYZhVWD",
+            "service_tier": "default",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a25f81-7a90-73e3-ac25-2769294211f2-0",
+          "tool_calls": [
+            {
+              "name": "document_reader",
+              "args": {
+                "doc_id": "CON-001"
+              },
+              "id": "call_lYZ7F5m6RA0AvhdVJEmYQWzx",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 986,
+            "output_tokens": 17,
+            "total_tokens": 1003,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "content": "Document CON-001:\nAmount: $180,000.00\n\n\n                SERVICE AGREEMENT\n\n                This Service Agreement is entered into on January 1, 2024, between:\n                - Provider: DocDacity Solutions Inc.\n                - Client: Healthcare Partners LLC\n\n                Services:\n                1. Document Processing Platform Access\n                2. 24/7 Technical Support\n                3. Monthly Data Analytics Reports\n                4. Compliance Monitoring\n\n                Duration: 12 months\n                Monthly Fee: $15,000\n                Total Contract Value: $180,000\n\n                Termination: Either party may terminate with 60 days written notice.\n                ",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "tool",
+          "name": "document_reader",
+          "id": "lc_76c7367c-b3ca-41d1-937b-31b76cee9ed2",
+          "tool_call_id": "call_lYZ7F5m6RA0AvhdVJEmYQWzx",
+          "artifact": null,
+          "status": "success"
+        },
+        {
+          "content": "",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 20,
+              "prompt_tokens": 1147,
+              "total_tokens": 1167,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "gpt-4o-2024-08-06",
+            "system_fingerprint": "fp_4c910a9acf",
+            "id": "chatcmpl-EtViGYTmgURgDEJm8ZpAdtEatbozu",
+            "service_tier": "default",
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "normalized_finish_reason": "tool_call"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a25f81-8024-7037-a1d1-127ef3b47e13-0",
+          "tool_calls": [
+            {
+              "name": "calculator",
+              "args": {
+                "expression": "180000 * 0.15"
+              },
+              "id": "call_CDqf3GelBGlHIR6uYx7857EC",
+              "type": "tool_call"
+            }
+          ],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 1147,
+            "output_tokens": 20,
+            "total_tokens": 1167,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 0
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        },
+        {
+          "content": "27000",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "tool",
+          "name": "calculator",
+          "id": "lc_c20e972c-fcc6-45d0-930e-059ac69255af",
+          "tool_call_id": "call_CDqf3GelBGlHIR6uYx7857EC",
+          "artifact": null,
+          "status": "success"
+        },
+        {
+          "content": "15% of the CON-001 contract value is $27,000. \n\n- Contract Value: $180,000\n- Calculation: 180000 * 0.15 = 27000\n\nThis information was extracted from document CON-001.",
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "response_metadata": {
+            "token_usage": {
+              "completion_tokens": 52,
+              "prompt_tokens": 1176,
+              "total_tokens": 1228,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": null,
+                "cached_tokens": 1024,
+                "image_tokens": null,
+                "text_tokens": null
+              }
+            },
+            "model_provider": "openai",
+            "model_name": "gpt-4o-2024-08-06",
+            "system_fingerprint": "fp_4c910a9acf",
+            "id": "chatcmpl-EtViI8sWVUBJip4VInGFFJ4mDUHWK",
+            "service_tier": "default",
+            "finish_reason": "stop",
+            "logprobs": null,
+            "normalized_finish_reason": "stop"
+          },
+          "type": "ai",
+          "name": null,
+          "id": "lc_run--01a25f81-8511-72df-af81-f5f760784521-0",
+          "tool_calls": [],
+          "invalid_tool_calls": [],
+          "usage_metadata": {
+            "input_tokens": 1176,
+            "output_tokens": 52,
+            "total_tokens": 1228,
+            "input_token_details": {
+              "audio": 0,
+              "cache_read": 1024
+            },
+            "output_token_details": {
+              "audio": 0,
+              "reasoning": 0
+            }
+          }
+        }
+      ],
+      "intent": {
+        "intent_type": "calculation",
+        "confidence": 0.9,
+        "reasoning": "The user's request involves determining a percentage of a contract value, which requires a mathematical operation. The phrase '15% of the CON-001 contract value' indicates a need for calculation."
+      },
+      "next_step": "end",
+      "conversation_summary": "The user asked for the calculation of 15% of the CON-001 contract value. The contract value is $180,000, and 15% of this amount is $27,000. This information was extracted from the document CON-001.",
+      "active_documents": [
+        "CON-001"
+      ],
+      "current_response": {
+        "messages": [
+          {
+            "content": "What is 15% of the CON-001 contract value?",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "lc_8a054fd1-7cb5-401b-8058-13effe0819d3"
+          },
+          {
+            "content": "",
+            "additional_kwargs": {
+              "refusal": null
+            },
+            "response_metadata": {
+              "token_usage": {
+                "completion_tokens": 17,
+                "prompt_tokens": 986,
+                "total_tokens": 1003,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0,
+                  "text_tokens": null
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cache_write_tokens": null,
+                  "cached_tokens": 0,
+                  "image_tokens": null,
+                  "text_tokens": null
+                }
+              },
+              "model_provider": "openai",
+              "model_name": "gpt-4o-2024-08-06",
+              "system_fingerprint": "fp_4c910a9acf",
+              "id": "chatcmpl-EtViFm7xy4RxoE3T6eksbMbYZhVWD",
+              "service_tier": "default",
+              "finish_reason": "tool_calls",
+              "logprobs": null,
+              "normalized_finish_reason": "tool_call"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a25f81-7a90-73e3-ac25-2769294211f2-0",
+            "tool_calls": [
+              {
+                "name": "document_reader",
+                "args": {
+                  "doc_id": "CON-001"
+                },
+                "id": "call_lYZ7F5m6RA0AvhdVJEmYQWzx",
+                "type": "tool_call"
+              }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 986,
+              "output_tokens": 17,
+              "total_tokens": 1003,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          },
+          {
+            "content": "Document CON-001:\nAmount: $180,000.00\n\n\n                SERVICE AGREEMENT\n\n                This Service Agreement is entered into on January 1, 2024, between:\n                - Provider: DocDacity Solutions Inc.\n                - Client: Healthcare Partners LLC\n\n                Services:\n                1. Document Processing Platform Access\n                2. 24/7 Technical Support\n                3. Monthly Data Analytics Reports\n                4. Compliance Monitoring\n\n                Duration: 12 months\n                Monthly Fee: $15,000\n                Total Contract Value: $180,000\n\n                Termination: Either party may terminate with 60 days written notice.\n                ",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": "document_reader",
+            "id": "lc_76c7367c-b3ca-41d1-937b-31b76cee9ed2",
+            "tool_call_id": "call_lYZ7F5m6RA0AvhdVJEmYQWzx",
+            "artifact": null,
+            "status": "success"
+          },
+          {
+            "content": "",
+            "additional_kwargs": {
+              "refusal": null
+            },
+            "response_metadata": {
+              "token_usage": {
+                "completion_tokens": 20,
+                "prompt_tokens": 1147,
+                "total_tokens": 1167,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0,
+                  "text_tokens": null
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cache_write_tokens": null,
+                  "cached_tokens": 0,
+                  "image_tokens": null,
+                  "text_tokens": null
+                }
+              },
+              "model_provider": "openai",
+              "model_name": "gpt-4o-2024-08-06",
+              "system_fingerprint": "fp_4c910a9acf",
+              "id": "chatcmpl-EtViGYTmgURgDEJm8ZpAdtEatbozu",
+              "service_tier": "default",
+              "finish_reason": "tool_calls",
+              "logprobs": null,
+              "normalized_finish_reason": "tool_call"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a25f81-8024-7037-a1d1-127ef3b47e13-0",
+            "tool_calls": [
+              {
+                "name": "calculator",
+                "args": {
+                  "expression": "180000 * 0.15"
+                },
+                "id": "call_CDqf3GelBGlHIR6uYx7857EC",
+                "type": "tool_call"
+              }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 1147,
+              "output_tokens": 20,
+              "total_tokens": 1167,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          },
+          {
+            "content": "27000",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": "calculator",
+            "id": "lc_c20e972c-fcc6-45d0-930e-059ac69255af",
+            "tool_call_id": "call_CDqf3GelBGlHIR6uYx7857EC",
+            "artifact": null,
+            "status": "success"
+          },
+          {
+            "content": "15% of the CON-001 contract value is $27,000. \n\n- Contract Value: $180,000\n- Calculation: 180000 * 0.15 = 27000\n\nThis information was extracted from document CON-001.",
+            "additional_kwargs": {
+              "refusal": null
+            },
+            "response_metadata": {
+              "token_usage": {
+                "completion_tokens": 52,
+                "prompt_tokens": 1176,
+                "total_tokens": 1228,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": 0,
+                  "audio_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "rejected_prediction_tokens": 0,
+                  "text_tokens": null
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": 0,
+                  "cache_write_tokens": null,
+                  "cached_tokens": 1024,
+                  "image_tokens": null,
+                  "text_tokens": null
+                }
+              },
+              "model_provider": "openai",
+              "model_name": "gpt-4o-2024-08-06",
+              "system_fingerprint": "fp_4c910a9acf",
+              "id": "chatcmpl-EtViI8sWVUBJip4VInGFFJ4mDUHWK",
+              "service_tier": "default",
+              "finish_reason": "stop",
+              "logprobs": null,
+              "normalized_finish_reason": "stop"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a25f81-8511-72df-af81-f5f760784521-0",
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 1176,
+              "output_tokens": 52,
+              "total_tokens": 1228,
+              "input_token_details": {
+                "audio": 0,
+                "cache_read": 1024
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        ],
+        "structured_response": {
+          "expression": "180000 * 0.15",
+          "result": 27000.0,
+          "explanation": "15% of the contract value is calculated by multiplying the total contract value by 0.15.",
+          "units": "USD",
+          "timestamp": "2023-10-06T12:00:00+00:00"
+        }
+      },
+      "tools_used": [
+        "document_reader",
+        "calculator"
+      ],
+      "session_id": "26885916-f9b2-4319-b585-4cc804db711f",
+      "user_id": "demo_user",
+      "actions_taken": [
+        "classify_intent",
+        "calculation_agent",
+        "update_memory"
+      ]
+    }
+  ],
+  "document_context": [
+    "CON-001"
+  ],
+  "created_at": "2026-12-10T17:30:48.893609",
+  "last_updated": "2026-12-10T17:30:58.340059"
+}

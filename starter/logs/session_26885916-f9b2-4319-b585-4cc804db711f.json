@@ -1,0 +1,18 @@
+[
+  {
+    "timestamp": "2026-12-10T17:30:52.195175",
+    "tool_name": "document_reader",
+    "input": {
+      "doc_id": "CON-001"
+    },
+    "output": "{'found': True, 'doc_type': 'contract'}"
+  },
+  {
+    "timestamp": "2026-12-10T17:30:53.457154",
+    "tool_name": "calculator",
+    "input": {
+      "expression": "180000 * 0.15"
+    },
+    "output": "{'result': '27000'}"
+  }
+]
