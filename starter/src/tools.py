@@ -4,7 +4,7 @@ Think of these as the agent's Swiss Army knife 🔧 - each tool has a specific p
 """
 
 from typing import Dict, Any, List, Optional, Literal
-from langchain.tools import tool
+from langchain_core.tools import tool
 from pydantic import BaseModel, Field
 import re
 import json
@@ -59,15 +59,95 @@ class ToolLogger:
             json.dump(self.logs, f, indent=2)
 
 
-# TODO: Implement the calculator tool using the @tool decorator.
-# This tool should safely evaluate mathematical expressions and log its usage.
-# Refer to README.md Task 4.1 for detailed implementation requirements.
+# Only digits, whitespace, decimal points, parentheses and basic math operators are allowed
+_SAFE_EXPRESSION_PATTERN = re.compile(r"^[\d\s+\-*/().%]+$")
+_MAX_EXPRESSION_LENGTH = 200
+_MAX_EXPONENT = 100
+
+
+def _validate_expression(expression: str) -> Optional[str]:
+    """Return an error message if the expression is unsafe, otherwise None."""
+    if not expression or not expression.strip():
+        return "Expression is empty"
+    if len(expression) > _MAX_EXPRESSION_LENGTH:
+        return f"Expression is too long (max {_MAX_EXPRESSION_LENGTH} characters)"
+    if not _SAFE_EXPRESSION_PATTERN.match(expression):
+        return ("Expression contains invalid characters. Only numbers, spaces, "
+                "parentheses and the operators + - * / ** % are allowed")
+    # Guard against huge powers such as 9**9**9 or 2**(999*999) that would hang
+    # the process: allow at most one power, and its exponent must be a plain
+    # number no larger than _MAX_EXPONENT.
+    power_count = expression.count("**")
+    if power_count > 1:
+        return "Only one power operator (**) is allowed per expression"
+    if power_count == 1:
+        match = re.search(r"\*\*\s*(\d+(?:\.\d+)?)", expression)
+        if not match:
+            return "The exponent after ** must be a plain number"
+        if float(match.group(1)) > _MAX_EXPONENT:
+            return f"Exponent {match.group(1)} is too large (max {_MAX_EXPONENT})"
+    return None
+
+
+def _format_number(value: float) -> str:
+    """Format a number as a string, dropping a trailing .0 for whole numbers."""
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    if isinstance(value, float):
+        return str(round(value, 10))
+    return str(value)
+
+
 def create_calculator_tool(logger: ToolLogger):
     """
-    Creates a calculator tool - TO BE IMPLEMENTED
+    Creates a calculator tool that safely evaluates basic math expressions.
     """
-    # Your implementation here
-    pass
+
+    @tool
+    def calculator(expression: str) -> str:
+        """
+        Evaluate a mathematical expression and return the result as a string.
+        Use this tool for ALL calculations, no matter how simple.
+
+        Args:
+            expression: A math expression using only numbers, parentheses and the
+                operators + - * / ** % (e.g. "20000 + 2000" or "(5000 + 12500) * 0.1").
+                Do not include currency symbols or thousands separators.
+
+        Returns:
+            The numeric result as a string (e.g. "22000"), or an error message.
+        """
+        # Strip common formatting the LLM may include, e.g. "$20,000"
+        cleaned = expression.replace("$", "").replace(",", "").strip()
+
+        error = _validate_expression(cleaned)
+        if error:
+            error_msg = f"Error: {error}"
+            logger.log_tool_use("calculator", {"expression": expression}, {"error": error_msg})
+            return error_msg
+
+        try:
+            # Evaluate with no access to builtins or names; the regex above
+            # already guarantees only numbers and math operators are present.
+            result = eval(cleaned, {"__builtins__": {}}, {})
+            if not isinstance(result, (int, float)):
+                raise ValueError("Expression did not evaluate to a number")
+
+            formatted = _format_number(result)
+            logger.log_tool_use("calculator", {"expression": expression}, {"result": formatted})
+            return formatted
+
+        except ZeroDivisionError:
+            error_msg = "Error: Division by zero"
+        except SyntaxError:
+            error_msg = f"Error: Invalid expression syntax '{expression}'"
+        except Exception as e:
+            error_msg = f"Error evaluating expression: {str(e)}"
+
+        logger.log_tool_use("calculator", {"expression": expression}, {"error": error_msg})
+        return error_msg
+
+    return calculator
 
 
 def create_document_search_tool(retriever, logger: ToolLogger):
