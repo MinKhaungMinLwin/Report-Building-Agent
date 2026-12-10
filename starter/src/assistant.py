@@ -66,6 +66,18 @@ class DocumentAssistant:
                 document_context=[]
             )
             print(f"Started new session {session_id}")
+
+        # Write this session's tool calls to logs/session_<id>.json. The tools
+        # hold a reference to this same logger, so updating it in place is enough.
+        self.tool_logger.session_id = session_id
+        self.tool_logger.log_file = os.path.join(
+            self.tool_logger.logs_dir, f"session_{session_id}.json"
+        )
+        self.tool_logger.logs = []
+        if os.path.exists(self.tool_logger.log_file):
+            # Resumed session: keep appending to its existing log
+            with open(self.tool_logger.log_file, 'r') as f:
+                self.tool_logger.logs = json.load(f)
         return session_id
 
     def _session_exists(self, session_id: str) -> bool:
