@@ -66,6 +66,18 @@ class DocumentAssistant:
                 document_context=[]
             )
             print(f"Started new session {session_id}")
+
+        # Write this session's tool calls to logs/session_<id>.json. The tools
+        # hold a reference to this same logger, so updating it in place is enough.
+        self.tool_logger.session_id = session_id
+        self.tool_logger.log_file = os.path.join(
+            self.tool_logger.logs_dir, f"session_{session_id}.json"
+        )
+        self.tool_logger.logs = []
+        if os.path.exists(self.tool_logger.log_file):
+            # Resumed session: keep appending to its existing log
+            with open(self.tool_logger.log_file, 'r') as f:
+                self.tool_logger.logs = json.load(f)
         return session_id
 
     def _session_exists(self, session_id: str) -> bool:
@@ -116,18 +128,18 @@ class DocumentAssistant:
     def process_message(self, user_input: str) -> Dict[str, Any]:
         """Process a user message using the LangGraph workflow."""
 
-#TODO: Complete the config dictionary to set the thread_ud, llm, and tools to the workflow
-        # Refer to README.md Task 2.6 for details
-        config = {
-            "configurable": {
-                "thread_id": # TODO: Set this to the session id of the current sessions
-                "llm": # TODO Set this to the LLM instance (self.llm)
-                "tools": # TODO Set this to the list of tools
-            }
-        }
-
         if not self.current_session:
             raise ValueError("No active session. Call start_session() first.")
+
+        # thread_id ties every turn of this session to the same checkpoint
+        # thread; llm and tools are read by the graph nodes from config
+        config = {
+            "configurable": {
+                "thread_id": self.current_session.session_id,
+                "llm": self.llm,
+                "tools": self.tools,
+            }
+        }
         initial_state: AgentState = {
             "messages": [],
             "user_input": user_input,

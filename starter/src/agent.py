@@ -6,6 +6,7 @@ from pydantic import BaseModel
 from langgraph.graph import StateGraph, END
 from langgraph.graph.message import add_messages
 from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.prebuilt import create_react_agent, tools_condition, ToolNode
 from langchain_core.messages import BaseMessage, HumanMessage, AIMessage, SystemMessage, ToolMessage
 import re
@@ -63,7 +64,17 @@ Dict[str, Any], List[str]):
     )
 
     result = agent.invoke({"messages": messages})
-    tools_used = [t.name for t in result.get("messages", []) if isinstance(t, ToolMessage)]
+    all_messages = result.get("messages", [])
+
+    # The result echoes back the input messages (system prompt + history) first;
+    # only count the tools called during this turn
+    new_messages = all_messages[len(messages):]
+    tools_used = [t.name for t in new_messages if isinstance(t, ToolMessage)]
+
+    # Don't persist the per-agent system prompt into the conversation history,
+    # otherwise one is added on every turn and the next agent sees prompts
+    # meant for other agents
+    result["messages"] = [m for m in all_messages if not isinstance(m, SystemMessage)]
 
     return result, tools_used
 
@@ -263,5 +274,13 @@ def create_workflow(llm, tools):
     workflow.add_edge("update_memory", END)
 
     # Compile with an in-memory checkpointer so state persists across
-    # invocations that share the same thread_id
-    return workflow.compile(checkpointer=InMemorySaver())
+    # invocations that share the same thread_id. Our Pydantic schemas are
+    # stored in the state, so allow the serializer to restore them.
+    serializer = JsonPlusSerializer(allowed_msgpack_modules=[
+        ("schemas", "UserIntent"),
+        ("schemas", "AnswerResponse"),
+        ("schemas", "SummarizationResponse"),
+        ("schemas", "CalculationResponse"),
+        ("schemas", "UpdateMemoryResponse"),
+    ])
+    return workflow.compile(checkpointer=InMemorySaver(serde=serializer))

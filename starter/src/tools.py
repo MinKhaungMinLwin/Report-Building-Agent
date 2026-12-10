@@ -189,11 +189,22 @@ def create_document_search_tool(retriever, logger: ToolLogger):
         try:
             results = []
 
+            has_amount_filter = (
+                comparison is not None or min_amount is not None or max_amount is not None
+            )
+
             # Handle different search types
             if search_type == "all":
                 results = retriever.retrieve_all()
 
-            if search_type == "keyword":
+            elif search_type == "keyword" and has_amount_filter:
+                # The LLM often keeps the default search_type but supplies
+                # amount filters; honour them instead of doing a text match
+                results = _handle_amount_search(
+                    retriever, comparison, amount, min_amount, max_amount, query
+                )
+
+            elif search_type == "keyword":
                 results = retriever.retrieve_by_keyword(query)
 
             elif search_type == "type" and doc_type:
