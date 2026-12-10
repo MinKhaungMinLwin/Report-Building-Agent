@@ -105,6 +105,10 @@ Guidelines:
 - Only use the operators + - * / ** % and parentheses in calculator expressions
 - Remove currency symbols and thousands separators before calculating (write 20000, not $20,000)
 - If a required number is missing from the documents, say so clearly instead of assuming
+- A document's total is its final amount due. If a document lists a subtotal and tax
+  (or other charges) but no explicit total, the total is NOT the subtotal. Never add the
+  subtotal and tax in your head: write them into the calculator expression itself
+  (e.g. 20000 + 2000 for one invoice, or 20000 + 2000 + 69300 when combining it with others).
 - When the user asks about ALL documents of a type (e.g. "all invoices"), always use
   document_search with search_type "type" to find every matching document. Do not rely
   only on documents mentioned earlier in the conversation, as there may be others.
