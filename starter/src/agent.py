@@ -44,8 +44,9 @@ class AgentState(TypedDict):
     session_id: Optional[str]
     user_id: Optional[str]
 
-    # TODO: Modify actions_taken to use an operator.add reducer
-    actions_taken: Annotated[List[str]]
+    # Names of the nodes executed; operator.add appends each node's update
+    # to the existing list instead of overwriting it
+    actions_taken: Annotated[List[str], operator.add]
 
 
 def invoke_react_agent(response_schema: type[BaseModel], messages: List[BaseMessage], llm, tools) -> (
@@ -66,9 +67,30 @@ Dict[str, Any], List[str]):
     return result, tools_used
 
 
-# TODO: Implement the classify_intent function.
-# This function should classify the user's intent and set the next step in the workflow.
-# Refer to README.md Task 2.2
+def _format_history(messages: List[BaseMessage], max_messages: int = 10) -> str:
+    """Turn the most recent user/assistant messages into plain text for a prompt."""
+    lines = []
+    for message in messages:
+        if isinstance(message, HumanMessage):
+            role = "User"
+        elif isinstance(message, AIMessage) and message.content:
+            role = "Assistant"
+        else:
+            # Skip system prompts, tool calls and tool results
+            continue
+        lines.append(f"{role}: {message.content}")
+    recent = lines[-max_messages:]
+    return "\n".join(recent) if recent else "No previous conversation."
+
+
+# Maps each classified intent to the graph node that handles it
+INTENT_TO_NODE = {
+    "qa": "qa_agent",
+    "summarization": "summarization_agent",
+    "calculation": "calculation_agent",
+}
+
+
 def classify_intent(state: AgentState, config: RunnableConfig) -> AgentState:
     """
     Classify user intent and update next_step. Also records that this
@@ -78,17 +100,24 @@ def classify_intent(state: AgentState, config: RunnableConfig) -> AgentState:
     llm = config.get("configurable").get("llm")
     history = state.get("messages", [])
 
-    # TODO Configure the llm chat model for structured output
+    # Configure the llm chat model for structured output
+    structured_llm = llm.with_structured_output(UserIntent)
 
-    # TODO Create a formatted prompt with conversation history and user input
+    # Create a formatted prompt with conversation history and user input
+    prompt = get_intent_classification_prompt().format(
+        user_input=state["user_input"],
+        conversation_history=_format_history(history),
+    )
 
-    next_step = "qa"
+    intent: UserIntent = structured_llm.invoke(prompt)
 
-    # TODO: Add conditional logic to set next_step based on intent
+    # Route to the matching agent; "unknown" (or anything else) falls back to Q&A
+    next_step = INTENT_TO_NODE.get(intent.intent_type, "qa_agent")
 
     return {
         "actions_taken": ["classify_intent"],
-        # TODO: Update state intent and next_step
+        "intent": intent,
+        "next_step": next_step,
     }
 
 
